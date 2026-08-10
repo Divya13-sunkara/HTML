@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#eef2ff,#d9e4ff);
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* Header */
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:rgba(20,20,20,.95);
+    backdrop-filter:blur(10px);
+    color:white;
+    padding:20px;
+    text-align:center;
+    z-index:1000;
+    box-shadow:0 5px 20px rgba(0,0,0,.3);
+}
+
+header h1{
+    font-size:35px;
+    letter-spacing:2px;
+}
+
+nav{
+    margin-top:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 18px;
+    font-size:18px;
+    font-weight:600;
+    transition:.4s;
+    position:relative;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0%;
+    height:3px;
+    background:#ffd700;
+    transition:.4s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+nav a:hover{
+    color:#ffd700;
+}
+
+/* Sections */
+section{
+    min-height:100vh;
+    padding:140px 50px 60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+/* Home */
+.hero{
+    background:linear-gradient(135deg,#eb5624,#aa40fb,#ec37bf);
+    color:white;
+}
+
+.hero h2{
+    font-size:52px;
+    margin-bottom:20px;
+    text-shadow:3px 3px 10px rgba(0,0,0,.3);
+}
+
+.hero p{
+    font-size:24px;
+    margin-bottom:30px;
+}
+
+.btn{
+    padding:15px 35px;
+    background:white;
+    color:#4f46e5;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:bold;
+    transition:.4s;
+}
+
+.btn:hover{
+    background:#ffd700;
+    transform:scale(1.08);
+}
+
+/* About */
+#about{
+    background:rgb(178, 221, 251);
+}
+
+#about h2{
+    font-size:40px;
+    color:#4f46e5;
+    margin-bottom:25px;
+}
+
+#about p{
+    max-width:850px;
+    font-size:20px;
+    line-height:1.8;
+    background:#f8f9ff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+/* Services */
+#services{
+   background:rgb(178, 221, 251);
+}
+
+#services h2{
+    font-size:40px;
+    margin-bottom:35px;
+    color:#4f46e5;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:280px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-15px);
+    background:#4f46e5;
+    color:white;
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+/* Contact */
+#contact{
+    background:rgb(178, 221, 251);
+}
+
+#contact h2{
+    color:#4f46e5;
+    margin-bottom:30px;
+    font-size:40px;
+}
+
+form{
+    width:450px;
+    background:#f8f9ff;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+input,
+textarea{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border:2px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+    transition:.3s;
+}
+
+input:focus,
+textarea:focus{
+    border-color:#4f46e5;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:#4f46e5;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#312e81;
+}
+
+/* Footer */
+footer{
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:25px;
+    font-size:18px;
+}
+
+/* Animation */
+.hero h2,
+.hero p,
+.btn,
+.card{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+header h1{
+    font-size:28px;
+}
+
+nav a{
+    display:block;
+    margin:10px 0;
+}
+
+.hero h2{
+    font-size:32px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+#about p{
+    font-size:17px;
+}
+
+.cards{
+    flex-direction:column;
+    align-items:center;
+}
+
+.card{
+    width:90%;
+}
+
+form{
+    width:95%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body style="background-color:#ee9191;">
+
+<script>
+const form = document.getElementById("contactForm");
+
+form.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const data = {
+        name: form.name.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        message: form.message.value
+    };
+
+    const response = await fetch("http://localhost:3000/contact",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify(data)
+    });
+
+    const result = await response.text();
+
+    alert(result);
+
+    form.reset();
+
+});
+</script>
+
+<header>
+
+<h1>My Portfolio</h1>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<section id="home" class="hero">
+
+<h2>𝑯𝒆𝒍𝒍𝒐, 𝑰 𝒂𝒎 𝑺𝒖𝒏𝒌𝒂𝒓𝒂 𝑫𝒊𝒗𝒚𝒂 𝑻𝒆𝒋𝒂𝒔𝒘𝒊𝒏𝒊</h2>
+
+<p>Web Designer | Web Developer | Digital Creator</p>
+
+<a href="#about" class="btn">Know More</a>
+
+</section>
+
+<section id="about">
+
+<h2>About Me</h2>
+
+<br>
+
+<h3>Hello! I'm <span style="color:#4f46e5;">Sunkara Divya Tejaswini</span></h3>
+
+<br>
+
+<p>
+I am a passionate <b>Web Designer</b>, <b>Web Developer</b>, and <b>Digital Creator</b> with a strong interest in creating modern, responsive, and user-friendly websites. I enjoy transforming creative ideas into attractive web designs using HTML, CSS, JavaScript, and other web technologies.
+</p>
+
+<br>
+
+<p>
+I am continuously learning new technologies to improve my skills and stay updated with the latest trends in web development. My goal is to design websites that are visually appealing, easy to use, and accessible on all devices.
+</p>
+
+<br>
+
+<h3>My Skills</h3>
+
+<div class="cards">
+
+<div class="card">
+<h3>🌐 Web Design</h3>
+<p>Creating beautiful, responsive, and user-friendly website layouts.</p>
+</div>
+
+<div class="card">
+<h3>💻 Web Development</h3>
+<p>Developing websites using HTML, CSS, JavaScript, and basic programming concepts.</p>
+</div>
+
+<div class="card">
+<h3>🎨 Graphic Design</h3>
+<p>Designing posters, banners, brochures, logos, and social media posts.</p>
+</div>
+
+<div class="card">
+<h3>📱 Digital Marketing</h3>
+<p>Helping businesses grow through online promotion and creative marketing strategies.</p>
+</div>
+
+</div>
+
+<br><br>
+
+<h3>My Strengths</h3>
+
+<p>
+✔ Creative Thinking <br><br>
+✔ Quick Learner <br><br>
+✔ Team Player <br><br>
+✔ Good Communication Skills <br><br>
+✔ Problem Solving Ability <br><br>
+✔ Time Management
+</p>
+
+<br><br>
+
+<h3>My Goal</h3>
+
+<p>
+My ambition is to become a successful Full Stack Web Developer and UI/UX Designer. I aspire to create innovative websites and web applications that provide excellent user experiences while helping businesses establish a strong online presence.
+</p>
+
+</section>
+
+<section id="services">
+
+<h2>My Services</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Website Design</h3>
+<p>Professional and responsive websites for businesses and individuals.</p>
+</div>
+
+<div class="card">
+<h3>Digital Marketing</h3>
+<p>Promoting brands through social media and online marketing.</p>
+</div>
+
+<div class="card">
+<h3>Poster Designing</h3>
+<p>Creative posters, banners, brochures, and social media posts.</p>
+</div>
+
+<div class="card">
+<h3>Web Development</h3>
+<p>Modern HTML, CSS, and JavaScript website development.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact Me</h2>
+
+<br>
+<form id="contactForm">
+
+    <input type="text" id="name" placeholder="Your Name" required>
+
+    <input type="email" id="email" placeholder="Your Email" required>
+
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+
+    <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+
+    <button type="submit">Send Message</button>
+
+</form>
+
+<script src="script.js"></script>
+</section>
+
+<footer>
+<p>&copy; 2026 My Portfolio | Designed by Divya Tejaswini</p>
+</footer>
+
+<script src="server.js"></script>
+
+</body>
+</html>

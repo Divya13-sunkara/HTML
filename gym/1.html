@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RK Muscle Matrix Gym</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>/* ===========================
+   RK MUSCLE MATRIX GYM
+   STYLE.CSS
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0d0d0d;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Scroll Bar */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#ff4500;
+}
+
+::-webkit-scrollbar-track{
+    background:#111;
+}
+
+a{
+    text-decoration:none;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+section{
+    padding:90px 8%;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    background:rgba(0,0,0,.85);
+    backdrop-filter:blur(12px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#ff4500;
+}
+
+.logo i{
+    margin-right:8px;
+}
+
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    color:#fff;
+    font-size:17px;
+    transition:.3s;
+    position:relative;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0%;
+    height:2px;
+    background:#ff4500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#ff4500;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    width:100%;
+    height:100vh;
+    background:url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.70);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:850px;
+}
+
+.hero-content h1{
+    font-size:70px;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.hero-content span{
+    color:#ff4500;
+}
+
+.hero-content p{
+    font-size:20px;
+    color:#ddd;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+/* ================= BUTTONS ================= */
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn,
+.btn2{
+    padding:15px 35px;
+    border-radius:50px;
+    font-size:18px;
+    transition:.4s;
+}
+
+.btn{
+    background:#ff4500;
+    color:#fff;
+}
+
+.btn:hover{
+    background:#fff;
+    color:#111;
+    transform:translateY(-5px);
+}
+
+.btn2{
+    border:2px solid #ff4500;
+    color:#fff;
+}
+
+.btn2:hover{
+    background:#ff4500;
+    transform:translateY(-5px);
+}
+
+/* ================= TITLES ================= */
+
+.section-title{
+    text-align:center;
+    font-size:42px;
+    color:#ff4500;
+    margin-bottom:60px;
+    position:relative;
+}
+
+.section-title::after{
+    content:"";
+    width:80px;
+    height:4px;
+    background:#ff4500;
+    display:block;
+    margin:15px auto;
+    border-radius:10px;
+}
+
+/* ================= ABOUT ================= */
+
+.about-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:50px;
+    align-items:center;
+}
+
+.about-image img{
+    border-radius:15px;
+    box-shadow:0 0 30px rgba(255,69,0,.3);
+}
+
+.about-text h3{
+    font-size:34px;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    color:#ccc;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.about-text ul{
+    list-style:none;
+}
+
+.about-text li{
+    margin:15px 0;
+    font-size:17px;
+}
+
+.about-text i{
+    color:#ff4500;
+    margin-right:10px;
+}
+
+/* ================= PROGRAMS ================= */
+
+.program-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.program-card{
+    background:#1b1b1b;
+    padding:35px;
+    border-radius:15px;
+    text-align:center;
+    transition:.4s;
+    border:1px solid transparent;
+}
+
+.program-card:hover{
+    transform:translateY(-10px);
+    border-color:#ff4500;
+    background:#222;
+}
+
+.program-card i{
+    font-size:50px;
+    color:#ff4500;
+    margin-bottom:20px;
+}
+
+.program-card h3{
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.program-card p{
+    color:#ccc;
+    line-height:1.7;
+}
+
+/* ================= ANIMATION ================= */
+
+.hero-content{
+    animation:fadeUp 1s ease;
+}
+
+.program-card{
+    animation:fadeUp 1s ease;
+}
+
+.about-container{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:992px){
+
+.hero-content h1{
+    font-size:55px;
+}
+
+}
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    padding:20px;
+}
+
+nav{
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:15px;
+    gap:18px;
+}
+
+.hero-content h1{
+    font-size:40px;
+}
+
+.hero-content p{
+    font-size:17px;
+}
+
+.section-title{
+    font-size:34px;
+}
+
+.about-container{
+    grid-template-columns:1fr;
+}
+
+.program-container{
+    grid-template-columns:1fr;
+}
+
+.hero-buttons{
+    flex-direction:column;
+    align-items:center;
+}
+
+}</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        <i class="fa-solid fa-dumbbell"></i>
+        RK Muscle Matrix
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#plans">Plans</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+        <h1>
+            BUILD YOUR
+            <span>DREAM BODY</span>
+        </h1>
+
+        <p>
+            Welcome to RK Muscle Matrix Gym.
+            Transform your body with certified trainers,
+            world-class equipment,
+            CrossFit,
+            cardio,
+            strength training,
+            and personalized fitness plans.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#plans" class="btn">
+                Join Now
+            </a>
+
+            <a href="#about" class="btn2">
+                Learn More
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+
+    <h2 class="section-title">
+        About RK Muscle Matrix Gym
+    </h2>
+
+    <div class="about-container">
+
+        <div class="about-image">
+
+            <img src="images/about.jpg" alt="Gym">
+
+        </div>
+
+        <div class="about-text">
+
+            <h3>Fitness Begins Here</h3>
+
+            <p>
+
+                RK Muscle Matrix Gym is a premium fitness center
+                dedicated to helping you achieve your health and
+                fitness goals. Whether you're a beginner or a
+                professional athlete, our experienced trainers,
+                modern equipment, and personalized workout plans
+                will guide you every step of the way.
+
+            </p>
+
+            <ul>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Certified Trainers
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Modern Gym Equipment
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Weight Loss Programs
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Muscle Gain Training
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Cardio & CrossFit
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Nutrition Guidance
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PROGRAMS ================= -->
+
+<section id="programs">
+
+    <h2 class="section-title">
+        Our Programs
+    </h2>
+
+    <div class="program-container">
+
+        <div class="program-card">
+            <i class="fa-solid fa-dumbbell"></i>
+            <h3>Strength Training</h3>
+            <p>Build muscle with professional training programs.</p>
+        </div>
+
+        <div class="program-card">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h3>Cardio Fitness</h3>
+            <p>Improve stamina using modern cardio equipment.</p>
+        </div>
+
+        <div class="program-card">
+            <i class="fa-solid fa-fire"></i>
+            <h3>CrossFit</h3>
+            <p>High-intensity workouts for maximum results.</p>
+        </div>
+
+        <div class="program-card">
+            <i class="fa-solid fa-person-running"></i>
+            <h3>Functional Training</h3>
+            <p>Increase strength, balance, and flexibility.</p>
+        </div>
+
+        <div class="program-card">
+            <i class="fa-solid fa-leaf"></i>
+            <h3>Yoga</h3>
+            <p>Enhance flexibility and reduce stress.</p>
+        </div>
+
+        <div class="program-card">
+            <i class="fa-solid fa-apple-whole"></i>
+            <h3>Nutrition Coaching</h3>
+            <p>Personalized diet plans for better fitness.</p>
+        </div>
+
+    </div>
+
+</section>
